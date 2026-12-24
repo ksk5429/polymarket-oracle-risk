@@ -112,7 +112,7 @@ It also refuses when the 95% interval is wider than 0.50.
 
 - <50 high-profile dispute observations → wide posteriors
 - Managed Proposer (UMIP-189, Aug 2025) is a regime change; segment training
-- HIP-4 has no dispute history yet — scores for HIP-4 markets are low confidence
+- No HIP-4 market has been used here — scores for HIP-4 markets are low confidence
 - UMA top-10 voter numbers are community-derived; re-verify from the subgraph
 
 ## License
