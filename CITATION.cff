@@ -5,11 +5,9 @@ abstract: "Bayesian-logistic risk analyzer for Polymarket oracle (UMA OO) resolu
 authors:
   - family-names: "Kim"
     given-names: "Kyeong Sun"
-    orcid: "https://orcid.org/0000-0000-0000-0000"  # TODO: register
 license: MIT
 repository-code: "https://github.com/ksk5429/polymarket-oracle-risk"
 version: "0.1.0"
-date-released: "2026-05-15"
 keywords:
   - prediction-markets
   - polymarket

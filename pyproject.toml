@@ -47,7 +47,7 @@ dev = [
 
 [project.urls]
 Homepage = "https://github.com/ksk5429/polymarket-oracle-risk"
-Documentation = "https://ksk5429.github.io/polymarket-oracle-risk/"
+Documentation = "https://github.com/ksk5429/polymarket-oracle-risk#readme"
 Repository = "https://github.com/ksk5429/polymarket-oracle-risk"
 Issues = "https://github.com/ksk5429/polymarket-oracle-risk/issues"
 Changelog = "https://github.com/ksk5429/polymarket-oracle-risk/blob/main/CHANGELOG.md"
