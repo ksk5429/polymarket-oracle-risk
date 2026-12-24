@@ -1,6 +1,8 @@
 """UMA subgraph client via Goldsky (blueprint §2.2).
 
-Endpoint IDs rotate; keep them in env vars, not hard-coded.
+Endpoint IDs rotate. The defaults below come from the list UMA maintains at
+https://github.com/UMAprotocol/subgraphs (checked 2026-12-25); override them with
+``GOLDSKY_POLYGON_OOV2_URL`` and ``GOLDSKY_POLYGON_MOOV2_URL``.
 """
 
 from __future__ import annotations
@@ -8,7 +10,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from gql import Client, gql
+from gql import Client, GraphQLRequest, gql
 from gql.transport.httpx import HTTPXTransport
 
 
@@ -17,18 +19,20 @@ def _url(name: str, fallback: str) -> str:
 
 
 DEFAULT_POLYGON_OOV2 = (
-    "https://api.goldsky.com/api/public/project_clcxirpj1c5vx2aton4ou0iin/"
+    "https://api.goldsky.com/api/public/project_clus2fndawbcc01w31192938i/"
     "subgraphs/polygon-optimistic-oracle-v2/1.1.0/gn"
 )
 DEFAULT_POLYGON_MOOV2 = (
-    "https://api.goldsky.com/api/public/project_clcxirpj1c5vx2aton4ou0iin/"
+    "https://api.goldsky.com/api/public/project_clus2fndawbcc01w31192938i/"
     "subgraphs/polygon-managed-optimistic-oracle-v2/1.0.5/gn"
 )
 
 REQUESTS_QUERY = gql(
     """
     query OracleRequests($first: Int!, $skip: Int!) {
-      requests(first: $first, skip: $skip, orderBy: time, orderDirection: desc) {
+      requests: optimisticPriceRequests(
+        first: $first, skip: $skip, orderBy: time, orderDirection: desc
+      ) {
         id
         identifier
         ancillaryData
@@ -56,5 +60,5 @@ def goldsky_client(url: str | None = None, *, managed: bool = False) -> Client:
 
 
 def fetch_requests(client: Client, first: int = 100, skip: int = 0) -> list[dict[str, Any]]:
-    data = client.execute(REQUESTS_QUERY, variable_values={"first": first, "skip": skip})
-    return list(data.get("requests", []))
+    request = GraphQLRequest(REQUESTS_QUERY, variable_values={"first": first, "skip": skip})
+    return list(client.execute(request).get("requests", []))
