@@ -86,7 +86,7 @@ def run_backtest(
     y_test = test[cfg.label_column].to_numpy(np.int32)
     probs_test = model.predict_many(X_test)
 
-    auc = roc_auc_score(y_test, probs_test) if len(np.unique(y_test)) > 1 else float("nan")
+    auc = np.asarray(roc_auc_score(y_test, probs_test)) if len(np.unique(y_test)) > 1 else np.nan
     metrics = BacktestMetrics(
         n_train=len(train),
         n_val=len(val),

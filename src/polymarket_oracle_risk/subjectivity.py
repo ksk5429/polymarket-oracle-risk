@@ -49,10 +49,12 @@ class SubjectivityResult:
 @runtime_checkable
 class SubjectivityLLM(Protocol):
     """Anything with a ``complete(system, user, json_mode=True)`` callable works.
-    The :class:`kfish_common.llm.ClaudeClient` satisfies this by construction.
+
+    No client ships with this package.
     """
 
-    def complete(self, *, system: str, user: str, json_mode: bool = True) -> object: ...
+    def complete(self, *, system: str, user: str, json_mode: bool = True) -> object:
+        """Return a dict, or an object whose ``text`` attribute holds the JSON."""
 
 
 def _to_dict(raw: object) -> dict:
