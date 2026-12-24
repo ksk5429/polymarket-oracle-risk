@@ -12,7 +12,7 @@ here; a model fitted on real disputes is not.
 | Stage | Alpha research code. Not on PyPI, no release yet. Features unchanged since April 2026. |
 | Works today | Installing from this repository, the command line, the subjectivity rule, the refusal gate, fitting the model to data you bring, reading raw markets (Polymarket Gamma) and oracle requests (UMA subgraphs). |
 | Not yet | No fitted posterior and no dispute data are included. **Without a posterior every market gets the same score** (mean 0.0474, interval 0.02 to 0.20), whatever its features, and the gate lets it pass. Nothing turns the raw API records into model inputs. In this repository the backtest code is only tested on random data. |
-| Last checked | 25 Dec 2026, by an AI agent (26 offline tests on Python 3.11 to 3.14, 3 live tests, and every example below); no person has checked this. |
+| Last checked | 25 Dec 2026, by an AI agent (29 offline tests on Python 3.11 to 3.14, 3 live tests, and every example below); no person has checked this. |
 
 ## Install
 
