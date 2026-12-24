@@ -16,19 +16,20 @@ permissions:
 
 env:
   PYTHON_VERSION: "3.12"
-  UV_VERSION: "0.5.x"
+  UV_VERSION: "0.14.x"
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
       - run: uv sync --frozen --extra dev
       - run: uv run ruff check .
@@ -39,12 +40,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
       - run: uv sync --frozen --extra dev
       - run: uv run pyright src tests
@@ -62,10 +64,10 @@ jobs:
           - python: "3.12"
             os: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: ${{ env.UV_VERSION }}
           python-version: ${{ matrix.python }}
@@ -80,22 +82,28 @@ jobs:
     needs: lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write  # upload of bandit.sarif
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
       - run: uv sync --frozen --extra dev
-      - run: uv run bandit -r src -ll -ii -f sarif -o bandit.sarif || true
-      - uses: github/codeql-action/upload-sarif@v3
-        if: always()
+      # --exit-zero: findings go to code scanning, but a broken command line fails.
+      - run: uv run bandit -r src -ll -ii --exit-zero -f sarif -o bandit.sarif
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4.39.7
         with:
           sarif_file: bandit.sarif
           category: bandit
-      - run: uv run pip-audit --strict --disable-pip --progress-spinner=off
+      # The project itself is left out: it is not on PyPI, which --strict rejects.
+      - run: uv export --frozen --extra dev --no-emit-project --format requirements-txt -o requirements-audit.txt
+      - run: uv run pip-audit --strict --disable-pip --progress-spinner=off -r requirements-audit.txt
 
   ci-pass:
     needs: [lint, typecheck, test, security]
