@@ -1956,7 +1956,7 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.8" },
     { name = "scikit-learn", specifier = ">=1.5" },
     { name = "scipy", specifier = ">=1.12" },
-    { name = "streamlit", marker = "extra == 'streamlit'", specifier = ">=1.40" },
+    { name = "streamlit", marker = "extra == 'streamlit'", specifier = ">=1.51" },
     { name = "tenacity", specifier = ">=9.0" },
 ]
 provides-extras = ["streamlit", "dev"]
