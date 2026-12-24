@@ -23,8 +23,8 @@ st.set_page_config(page_title="polymarket-oracle-risk", layout="wide")
 
 st.title("🪤 Polymarket Oracle Risk")
 st.caption(
-    "Posterior-backed manipulation-risk scorer for UMA-resolved Polymarket markets. "
-    "Snapshots refresh nightly from the public backtest pipeline."
+    "Manipulation-risk scorer for UMA-resolved Polymarket markets. No snapshot is published. "
+    "Without your own file, this page shows invented markets that all get the same prior score."
 )
 
 DATA_PATH = Path("data/parquet/risk_scores.parquet")
@@ -91,7 +91,7 @@ with col1:
         filtered[["market_id", "risk_mean", "risk_lo_95", "risk_hi_95", "volume_usd"]]
         .reset_index(drop=True)
         .head(20),
-        use_container_width=True,
+        width="stretch",
         column_config={
             "risk_mean": st.column_config.ProgressColumn(
                 "risk mean", format="%.3f", min_value=0.0, max_value=1.0
@@ -116,7 +116,7 @@ with col2:
     )
     fig.update_yaxes(range=[0, 1])
     fig.update_xaxes(range=[0, 1])
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 st.divider()
 st.caption(
